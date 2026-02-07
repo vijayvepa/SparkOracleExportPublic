@@ -1,0 +1,22 @@
+@startuml Spark Oracle Export - Conceptual Architecture
+!theme bluegray
+skinparam backgroundColor #FEFEFE
+skinparam defaultFontSize 11
+
+title Spark Oracle Export — Conceptual Architecture
+
+package "Data flow" {
+  rectangle "Source DB\n(MySQL / Oracle)\nClusterIP" as db #E8EAF6
+  rectangle "Spark Operator\n(Kubernetes)\nSparkApplication" as operator #E3F2FD
+  rectangle "ETL Job\nJDBC → Transform\n→ Fixed-width" as etl #E8F5E9
+  rectangle "Output (PVC)\nFixed-width .txt" as output #FFF3E0
+}
+
+rectangle "Layout config\n(field, length,\ntype, padding)" as layout #FCE4EC
+
+db --> operator : JDBC read
+operator --> etl : run job
+layout ..> etl : metadata-driven\npadding rules
+etl --> output : write
+
+@enduml

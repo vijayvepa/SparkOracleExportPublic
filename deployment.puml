@@ -1,0 +1,38 @@
+@startuml Spark Oracle Export - Deployment Diagram
+!theme bluegray
+skinparam backgroundColor #FEFEFE
+skinparam defaultFontSize 11
+
+title Spark Oracle Export — Deployment Diagram
+
+node "Docker Desktop" as docker {
+  node "Kubernetes Cluster" as k8s {
+    
+    node "spark-etl namespace" as ns {
+      
+      database "MySQL / Oracle\n(Source DB)" as db #7986CB
+      
+      artifact "Spark Operator\n(Helm)" as operator #64B5F6
+      
+      package "Spark Application" as spark #E8F5E9 {
+        artifact "Driver Pod\n(custom Spark image)" as driver
+        artifact "Executor Pods\n(JDBC + layout)" as executors
+      }
+      
+      storage "PVC\n(Fixed-width output)" as pvc #FFB74D
+    }
+  }
+}
+
+cloud "Docker Registry" as registry {
+  artifact "Custom Spark image\n+ JDBC driver" as image
+}
+
+registry ..> driver : pull image
+registry ..> executors : pull image
+operator --> driver : submit
+driver --> executors : orchestrate
+driver --> db : JDBC
+driver --> pvc : write output
+
+@enduml
