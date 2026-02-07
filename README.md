@@ -117,3 +117,6 @@ For detailed setup, troubleshooting, and output retrieval, see **`spark-k8s-etl/
 | 2026-01-22 | Spark Operator experimental work (Helm chart / CRD integration). |
 | 2026-01-27 | Driver pod lifecycle restored; executor debug sleep disabled for normal runs. |
 | 2026-02-07 | Spark Operator experimental branch merged to main. |
+
+---
+Note: The full source code is available in a private repository: https://github.com/vijayvepa/SparkOracleExport — access available upon request.
